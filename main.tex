@@ -32,7 +32,7 @@
 \definecolor{lightgray}{HTML}{F4F6F7}
 
 \setbeamercolor{structure}{fg=fastblue}
-\setbeamercolor{frametitle}{fg=fastblue}
+\setbeamercolor{frametitle}{fg=white,bg=fastblue}
 \setbeamercolor{title}{fg=white,bg=fastblue}
 \setbeamercolor{block title}{bg=accent!20,fg=fastblue}
 
@@ -158,25 +158,13 @@ We identified \textbf{five deficiencies}:
 % ================================================================
 \begin{frame}{Proposed Solution -- Big Picture}
 \centering
-
 \begin{tikzpicture}[
-  box/.style={
-    draw=fastblue,
-    rounded corners=4pt,
-    minimum width=3.2cm,
-    minimum height=1.1cm,
-    align=center,
-    font=\small\bfseries,
-    fill=accent!10
-  },
-  arr/.style={
-    -{Stealth[length=5pt]},
-    thick,
-    fastblue
-  },
+  box/.style={draw=fastblue, rounded corners=4pt, minimum width=3.2cm,
+              minimum height=1.1cm, align=center, font=\small\bfseries,
+              fill=accent!10},
+  arr/.style={-{Stealth[length=5pt]}, thick, fastblue},
   lbl/.style={font=\scriptsize\itshape, text=gray}
 ]
-
   % Row 1
   \node[box] (sp)  at (0,0)    {SharePoint\\Sync};
   \node[box] (up)  at (3.8,0)  {Manual\\Upload};
@@ -189,85 +177,25 @@ We identified \textbf{five deficiencies}:
 
   % Row 3
   \node[box] (tmpl) at (0,-4)  {Word Add-in\\+ Glossary};
-  \node[box] (ret)  at (3.8,-4){Multi-Stage Retrieval\\+ Reranking};
+  \node[box] (ret)  at (3.8,-4){Hybrid Retrieval\\+ Reranking};
   \node[box] (gen)  at (7.6,-4){Self-RAG\\Verification};
 
   % Row 4
   \node[box] (rev)  at (1.9,-6){Confidence \&\\Review Queue};
   \node[box] (exp)  at (5.7,-6){CTD Export\\+ Audit Log};
 
-
-  % ==================================
-  % ORIGINAL ARROWS - RETAINED
-  % ==================================
-
-  % SharePoint to Hierarchical Chunking
-  %\draw[arr] (sp) -- (chk);
-
-  % Manual Upload to Contextual Enrichment
-  %\draw[arr] (up) -- (ctx);
-
-  % OCR to Dense + BM25 Indexing
-  %\draw[arr] (ocr) -- (idx);
-
-  % Hierarchical Chunking to Multi-Stage Retrieval
-  %\draw[arr] (chk) -- (ret);
-
-  % Contextual Enrichment to Multi-Stage Retrieval
-  %\draw[arr] (ctx) -- (ret);
-
-  % Dense + BM25 Indexing to Multi-Stage Retrieval
+  % Arrows
+  \draw[arr] (sp)  -- (chk);
+  \draw[arr] (up)  -- (ctx);
+  \draw[arr] (ocr) -- (idx);
+  \draw[arr] (chk) -- (ret);
+  \draw[arr] (ctx) -- (ret);
   \draw[arr] (idx) -- (ret);
-
-  % Word Add-in to Multi-Stage Retrieval
   \draw[arr] (tmpl) -- (ret);
-
-  % Multi-Stage Retrieval to Self-RAG
   \draw[arr] (ret) -- (gen);
-
-  % Self-RAG to Confidence Review
   \draw[arr] (gen) -- (rev);
-
-  % Confidence Review to CTD Export
   \draw[arr] (rev) -- (exp);
-
-
-  % ==================================
-  % NEW / CHANGED CONNECTIONS
-  % ==================================
-
-  % SharePoint Sync to OCR + Extraction
-  \draw[arr]
-    (sp.north east)
-    to[out=35,in=145,looseness=1.15]
-    (ocr.north west);
-
-  % Manual Upload to OCR Extraction
-  \draw[arr]
-    (up.east) -- (ocr.west);
-
-  % Hierarchical Chunking to Contextual Enrichment
-  \draw[arr]
-    (chk.east) -- (ctx.west);
-
-  % Contextual Enrichment to Dense + BM25 Indexing
-  \draw[arr]
-    (ctx.east) -- (idx.west);
-
-   % OCR + Extraction to Hierarchical Chunking
-  % Route around the right and bottom sides
-  \draw[arr]
-    (ocr.east)
-    to[out=0,in=90,looseness=1.15]
-    ([xshift=0.65cm,yshift=0.65cm]idx.east)
-    -- ([xshift=0.65cm,yshift=-0.65cm]idx.east)
-    to[out=-90,in=0,looseness=1.15]
-    ([xshift=0.65cm,yshift=-0.65cm]chk.south)
-    to[out=180,in=-90,looseness=1.15]
-    (chk.south);
-
 \end{tikzpicture}
-
 
 \vspace{4pt}
 {\footnotesize\color{gray}
@@ -338,13 +266,15 @@ Docker Compose deployment on Windows / Linux x64}
 \end{alertblock}
 
 \column{0.45\textwidth}
-\centering
-
-\includegraphics[
-    width=\linewidth,
-    height=0.8\textheight,
-    keepaspectratio
-]{images/anchor.jpeg}
+% Replace with your add-in screenshot
+% \includegraphics[width=\textwidth]{figures/addin.png}
+\begin{block}{Word Add-in Task Pane}
+  \centering
+  \fbox{\parbox{0.9\textwidth}{\centering\vspace{1.2cm}
+    \textit{[Insert Figure 8 from report:\\
+    Word add-in task pane screenshot]}
+  \vspace{1.2cm}}}
+\end{block}
 \end{columns}
 \end{frame}
 
@@ -522,6 +452,27 @@ generated sections come out incomplete.
 \end{frame}
 
 
+
+
+% ================================================================
+%  SLIDE 10 – DEMO VIDEO
+% ================================================================
+\begin{frame}[plain]
+\centering
+\vfill
+{\Huge\bfseries\color{fastblue} Live Demo}\\[12pt]
+{\large System walkthrough -- 3 minutes}\\[16pt]
+% Embed or link the video
+% \includemedia[width=0.85\textwidth, height=0.55\textheight,
+%   activate=onclick, addresource=demo.mp4]{}{demo.mp4}
+\fbox{\parbox{0.80\textwidth}{\centering\vspace{3cm}
+  \textit{[Play demo.mp4 here]\\
+  (SharePoint sync $\to$ chunking $\to$ template upload $\to$
+   generation $\to$ review queue $\to$ export)}
+\vspace{3cm}}}
+\vfill
+\end{frame}
+
 % ================================================================
 %  SLIDE 11 – RESULTS: RETRIEVAL
 % ================================================================
@@ -583,38 +534,31 @@ generated sections come out incomplete.
   \node[lab, text=badred] at (0,0.85) {Vanilla RAG (baseline)};
   \node[box] (v1) at (0.95,0) {Retrieve\\top-$k$ chunks};
   \node[box] (v2) at (3.30,0) {Generate\\answer};
-  \node[bad] (v3) at (5.65,0) {Answer\\\textit{(never checked)}};
+  \node[bad] (v3) at (5.65,0) {Answer\\\textit{(no verification)}};
   \draw[arr] (v1) -- (v2);
   \draw[arr] (v2) -- (v3);
   \node[font=\scriptsize\itshape, text=badred, anchor=west, text width=6.3cm]
-       at (6.95,0) {Noisy evidence, invented values and ``not in the documents'' all go unnoticed.};
+       at (6.95,0) {Noisy context and hallucinations go unnoticed.};
 
   % --- Self-corrective row ---
   \node[lab, text=goodgreen!60!black] at (0,-1.2) {Self-Corrective RAG (ours)};
-  \node[box] (s1) at (0.95,-2.15) {Hybrid retrieve\\+ rerank};
-  \node[box] (s2) at (3.30,-2.15) {Grade\\the evidence};
-  \node[box] (s3) at (5.65,-2.15) {Refine or\\rewrite query};
-  \node[box] (s4) at (8.00,-2.15) {Generate\\answer};
-  \node[box] (s5) at (10.35,-2.15) {Self-critique\\each statement};
-  \node[ok]  (s6) at (12.70,-2.15) {Verify, flag\\or abstain};
+  \node[box] (s1) at (0.95,-2.15) {Multi-Stage\\Retrieval};
+  \node[box] (s2) at (3.30,-2.15) {Relevance\\Evaluation};
+  \node[box] (s3) at (5.65,-2.15) {Knowledge\\Refinement};
+  \node[box] (s4) at (8.00,-2.15) {Answer\\Generation};
+  \node[box] (s5) at (10.35,-2.15) {Self-Critique};
+  \node[ok]  (s6) at (12.70,-2.15) {Write Answer\\or\\Rewrite query};
   \draw[arr] (s1) -- (s2);
   \draw[arr] (s2) -- (s3);
   \draw[arr] (s3) -- (s4);
   \draw[arr] (s4) -- (s5);
   \draw[arr] (s5) -- (s6);
-  \node[num] at (s2.north west) {1};
-  \node[num] at (s3.north west) {2};
-  \node[num] at (s5.north west) {3};
 \end{tikzpicture}
 
 \vspace{8pt}
 \begin{alertblock}{Why it matters in a regulatory dossier}
   \small
-  \textcolor{accent}{\textbf{1}}~Grade the evidence \quad
-  \textcolor{accent}{\textbf{2}}~Correct it before writing \quad
-  \textcolor{accent}{\textbf{3}}~Critique the output after writing\\[3pt]
-  A wrong dose or an invented code is far worse than an honest
-  ``not found'', so the pipeline \textbf{verifies or abstains}.
+  A wrong dose or an invented code is far worse than an honest ``not found'', so the pipeline \textbf{verifies or abstains} accordingly.
 \end{alertblock}
 \end{frame}
 
@@ -630,9 +574,9 @@ generated sections come out incomplete.
     \item Product: \textbf{Novex Cetirizine Tablet}
     \item \textbf{62 template queries} (SPC, RMS, PSUR)
     \item \textbf{4 chunks} retrieved per query
-    \item A stored \textbf{reference answer} for every query
-    \item Generator: \texttt{gpt-oss-120b} (Groq)
-    \item Judge: \texttt{Qwen2.5-7B-Instruct} (local, Ollama)
+    \item A stored \textbf{gold answer} for every query
+    \item Generator: \texttt{gpt-oss-120b}
+    \item Judge: \texttt{Qwen2.5-7B-Instruct}
   \end{itemize}
 \end{block}
 
@@ -656,9 +600,6 @@ generated sections come out incomplete.
     & Off-topic or incomplete answers\\
   \bottomrule
 \end{tabular}
-
-\vspace{6pt}
-{\footnotesize\color{gray}RAGAS: open-source framework that uses an LLM as the judge.}
 \end{columns}
 \end{frame}
 
@@ -672,21 +613,18 @@ generated sections come out incomplete.
   \begin{beamercolorbox}[rounded=true,center,wd=\linewidth,sep=6pt]{block title}
     {\Large\bfseries 0.892}\\[2pt]
     {\small Faithfulness}\\[1pt]
-    {\footnotesize\color{gray} 9 in 10 statements are\\supported by the evidence}
   \end{beamercolorbox}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.32\textwidth}
   \begin{beamercolorbox}[rounded=true,center,wd=\linewidth,sep=6pt]{block title}
     {\Large\bfseries 0.742}\\[2pt]
     {\small Factual correctness}\\[1pt]
-    {\footnotesize\color{gray} 3 in 4 facts match the\\reference answer}
   \end{beamercolorbox}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.32\textwidth}
   \begin{beamercolorbox}[rounded=true,center,wd=\linewidth,sep=6pt]{block title}
     {\Large\bfseries 0.524}\\[2pt]
     {\small Answer relevancy}\\[1pt]
-    {\footnotesize\color{gray} Weakest score;\\read with care}
   \end{beamercolorbox}
 \end{minipage}
 
@@ -704,43 +642,6 @@ generated sections come out incomplete.
   \end{itemize}
 \end{block}
 \end{frame}
-
-% ================================================================
-%  SLIDE 15 – DIAGNOSTICS
-% ================================================================
-\begin{frame}{Diagnostics -- What the Scores Told Us}
-\begin{columns}[T,onlytextwidth]
-\column{0.50\textwidth}
-\textbf{Error analysis $\Rightarrow$ 6 defects found \& corrected}\\[4pt]
-\small
-\begin{enumerate}\setlength\itemsep{3pt}
-  \item Whole description list passed instead of a single unit
-  \item Evidence-grade thresholds not calibrated
-  \item Refinement step silently skipped
-  \item Cross-formulation leakage (syrup $\to$ tablet)
-  \item ATC code hallucinated (not in the corpus)
-  \item Repetition within one answer
-\end{enumerate}
-
-\column{0.47\textwidth}
-\begin{alertblock}{Key insight}
-  \small
-  Some reference values are \textbf{absent from the corpus}.
-  This caps factual correctness unless the unit correctly
-  \textbf{abstains} or the corpus is extended.
-\end{alertblock}
-
-\begin{block}{Limits \& next evidence}
-  \footnotesize
-  \begin{itemize}\setlength\itemsep{2pt}
-    \item One product, 75 chunks, 7B judge
-    \item FYP-II: more products, stronger judge, and an ablation of
-          vanilla vs.\ corrective RAG
-  \end{itemize}
-\end{block}
-\end{columns}
-\end{frame}
-
 % ================================================================
 %  SLIDE 16 – LIVE DEMO VIDEO
 % ================================================================
@@ -815,25 +716,6 @@ generated sections come out incomplete.
 \end{itemize}
 \end{frame}
 
-% ================================================================
-%  SLIDE 19 – CONCLUSION
-% ================================================================
-\begin{frame}{Conclusion}
-\begin{itemize}\setlength\itemsep{8pt}
-  \item The pipeline moved from \textbf{vanilla RAG} to \textbf{self-corrective RAG}:
-        grade the evidence, correct it, critique the output, or abstain.
-  \item On 62 template queries: \textbf{faithfulness 0.892},
-        factual correctness 0.742, answer relevancy 0.524 -- our measured baselines.
-  \item Error analysis found and fixed \textbf{six defects}; the remaining gap is
-        largely about corpus coverage and measurement quality.
-  \item \textbf{FYP-II:} real templates with user feedback, agentic RAG,
-        lower latency, a local open-source LLM, and a broader, more rigorous evaluation.
-\end{itemize}
-\end{frame}
-
-% ================================================================
-%  SLIDE 20 – THANK YOU / Q&A
-% ================================================================
 \begin{frame}[plain]
 \centering
 \vfill
