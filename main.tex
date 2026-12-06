@@ -158,13 +158,25 @@ We identified \textbf{five deficiencies}:
 % ================================================================
 \begin{frame}{Proposed Solution -- Big Picture}
 \centering
+
 \begin{tikzpicture}[
-  box/.style={draw=fastblue, rounded corners=4pt, minimum width=3.2cm,
-              minimum height=1.1cm, align=center, font=\small\bfseries,
-              fill=accent!10},
-  arr/.style={-{Stealth[length=5pt]}, thick, fastblue},
+  box/.style={
+    draw=fastblue,
+    rounded corners=4pt,
+    minimum width=3.2cm,
+    minimum height=1.1cm,
+    align=center,
+    font=\small\bfseries,
+    fill=accent!10
+  },
+  arr/.style={
+    -{Stealth[length=5pt]},
+    thick,
+    fastblue
+  },
   lbl/.style={font=\scriptsize\itshape, text=gray}
 ]
+
   % Row 1
   \node[box] (sp)  at (0,0)    {SharePoint\\Sync};
   \node[box] (up)  at (3.8,0)  {Manual\\Upload};
@@ -177,25 +189,85 @@ We identified \textbf{five deficiencies}:
 
   % Row 3
   \node[box] (tmpl) at (0,-4)  {Word Add-in\\+ Glossary};
-  \node[box] (ret)  at (3.8,-4){Hybrid Retrieval\\+ Reranking};
+  \node[box] (ret)  at (3.8,-4){Multi-Stage Retrieval\\+ Reranking};
   \node[box] (gen)  at (7.6,-4){Self-RAG\\Verification};
 
   % Row 4
   \node[box] (rev)  at (1.9,-6){Confidence \&\\Review Queue};
   \node[box] (exp)  at (5.7,-6){CTD Export\\+ Audit Log};
 
-  % Arrows
-  \draw[arr] (sp)  -- (chk);
-  \draw[arr] (up)  -- (ctx);
-  \draw[arr] (ocr) -- (idx);
-  \draw[arr] (chk) -- (ret);
-  \draw[arr] (ctx) -- (ret);
+
+  % ==================================
+  % ORIGINAL ARROWS - RETAINED
+  % ==================================
+
+  % SharePoint to Hierarchical Chunking
+  %\draw[arr] (sp) -- (chk);
+
+  % Manual Upload to Contextual Enrichment
+  %\draw[arr] (up) -- (ctx);
+
+  % OCR to Dense + BM25 Indexing
+  %\draw[arr] (ocr) -- (idx);
+
+  % Hierarchical Chunking to Multi-Stage Retrieval
+  %\draw[arr] (chk) -- (ret);
+
+  % Contextual Enrichment to Multi-Stage Retrieval
+  %\draw[arr] (ctx) -- (ret);
+
+  % Dense + BM25 Indexing to Multi-Stage Retrieval
   \draw[arr] (idx) -- (ret);
+
+  % Word Add-in to Multi-Stage Retrieval
   \draw[arr] (tmpl) -- (ret);
+
+  % Multi-Stage Retrieval to Self-RAG
   \draw[arr] (ret) -- (gen);
+
+  % Self-RAG to Confidence Review
   \draw[arr] (gen) -- (rev);
+
+  % Confidence Review to CTD Export
   \draw[arr] (rev) -- (exp);
+
+
+  % ==================================
+  % NEW / CHANGED CONNECTIONS
+  % ==================================
+
+  % SharePoint Sync to OCR + Extraction
+  \draw[arr]
+    (sp.north east)
+    to[out=35,in=145,looseness=1.15]
+    (ocr.north west);
+
+  % Manual Upload to OCR Extraction
+  \draw[arr]
+    (up.east) -- (ocr.west);
+
+  % Hierarchical Chunking to Contextual Enrichment
+  \draw[arr]
+    (chk.east) -- (ctx.west);
+
+  % Contextual Enrichment to Dense + BM25 Indexing
+  \draw[arr]
+    (ctx.east) -- (idx.west);
+
+   % OCR + Extraction to Hierarchical Chunking
+  % Route around the right and bottom sides
+  \draw[arr]
+    (ocr.east)
+    to[out=0,in=90,looseness=1.15]
+    ([xshift=0.65cm,yshift=0.65cm]idx.east)
+    -- ([xshift=0.65cm,yshift=-0.65cm]idx.east)
+    to[out=-90,in=0,looseness=1.15]
+    ([xshift=0.65cm,yshift=-0.65cm]chk.south)
+    to[out=180,in=-90,looseness=1.15]
+    (chk.south);
+
 \end{tikzpicture}
+
 
 \vspace{4pt}
 {\footnotesize\color{gray}
@@ -447,27 +519,6 @@ generated sections come out incomplete.
   \end{itemize}
 \end{block}
 \end{columns}
-\end{frame}
-
-
-
-% ================================================================
-%  SLIDE 10 – DEMO VIDEO
-% ================================================================
-\begin{frame}[plain]
-\centering
-\vfill
-{\Huge\bfseries\color{fastblue} Live Demo}\\[12pt]
-{\large System walkthrough -- 3 minutes}\\[16pt]
-% Embed or link the video
-% \includemedia[width=0.85\textwidth, height=0.55\textheight,
-%   activate=onclick, addresource=demo.mp4]{}{demo.mp4}
-\fbox{\parbox{0.80\textwidth}{\centering\vspace{3cm}
-  \textit{[Play demo.mp4 here]\\
-  (SharePoint sync $\to$ chunking $\to$ template upload $\to$
-   generation $\to$ review queue $\to$ export)}
-\vspace{3cm}}}
-\vfill
 \end{frame}
 
 % ================================================================
