@@ -278,12 +278,8 @@ Docker Compose deployment on Windows / Linux x64}
 \end{columns}
 \end{frame}
 
-% ================================================================
-%  COMPONENT B – CHUNKING (replaces old slide 8; 5 frames)
-% ================================================================
-
 % ---------- B1: WHY CHUNKING MATTERS ----------
-\begin{frame}{Component B: Why Chunking Matters (P3)}
+{\setbeamercolor{frametitle}{fg=white}\begin{frame}{Component B: Why Chunking Matters (P3)}
 \begin{columns}[T,onlytextwidth]
 \column{0.32\textwidth}
 \begin{block}{Generation depends on retrieval}
@@ -313,10 +309,10 @@ Docker Compose deployment on Windows / Linux x64}
   \centering
   Bad chunks $\Rightarrow$ missing evidence $\Rightarrow$ incomplete or hallucinated sections.
 \end{alertblock}
-\end{frame}
+\end{frame}}
 
 % ---------- B2: PROBLEM WITH FIXED-SIZE CHUNKING ----------
-\begin{frame}{The Problem with Fixed-Size Chunking}
+{\setbeamercolor{frametitle}{fg=white}\begin{frame}{The Problem with Fixed-Size Chunking}
 \begin{columns}[T,onlytextwidth]
 \column{0.52\textwidth}
 \small
@@ -353,10 +349,10 @@ generated sections come out incomplete.
 
 {\tiny\color{gray}Illustration of a table row cut by a fixed-size split}
 \end{columns}
-\end{frame}
+\end{frame}}
 
 % ---------- B3: OUR APPROACH ----------
-\begin{frame}{Our Approach: Two Ideas Combined}
+{\setbeamercolor{frametitle}{fg=white}\begin{frame}{Our Approach: Two Ideas Combined}
 \begin{columns}[T,onlytextwidth]
 \column{0.485\textwidth}
 \begin{block}{1. Structure-aware hierarchical chunking}
@@ -383,10 +379,10 @@ generated sections come out incomplete.
   \end{itemize}
 \end{block}
 \end{columns}
-\end{frame}
+\end{frame}}
 
 % ---------- B4: WHAT A CHUNK LOOKS LIKE ----------
-\begin{frame}{What a Chunk Looks Like}
+{\setbeamercolor{frametitle}{fg=white}\begin{frame}{What a Chunk Looks Like}
 \begin{columns}[T,onlytextwidth]
 \column{0.62\textwidth}
 \small
@@ -412,17 +408,28 @@ generated sections come out incomplete.
   so it can be found even by a vague query.
 \end{alertblock}
 \end{columns}
-\end{frame}
+\end{frame}}
 
 % ---------- B5: CORPUS IN NUMBERS ----------
-\begin{frame}{Pilot Corpus in Numbers -- Novex Cetirizine Tablet}
+{\setbeamercolor{frametitle}{fg=white}\begin{frame}{Pilot Corpus in Numbers -- Novex Cetirizine Tablet}
 \centering
-\vspace{2pt}
-\metricbox{75}{chunks}{from 3 source files}\hfill
-\metricbox{62}{with a parent link}{11 level 1, 64 level 2}\hfill
-\metricbox{6}{contain tables}{each kept whole}
+\begin{minipage}[t]{0.31\textwidth}
+  \begin{beamercolorbox}[rounded=true,center,wd=\linewidth,sep=5pt]{block title}
+    {\Large\bfseries 75}\\[1pt]{\small chunks}\\[1pt]{\footnotesize\color{gray} from 3 source files}
+  \end{beamercolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}
+  \begin{beamercolorbox}[rounded=true,center,wd=\linewidth,sep=5pt]{block title}
+    {\Large\bfseries 62}\\[1pt]{\small with a parent link}\\[1pt]{\footnotesize\color{gray} 11 level 1, 64 level 2}
+  \end{beamercolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}
+  \begin{beamercolorbox}[rounded=true,center,wd=\linewidth,sep=5pt]{block title}
+    {\Large\bfseries 6}\\[1pt]{\small contain tables}\\[1pt]{\footnotesize\color{gray} each kept whole}
+  \end{beamercolorbox}
+\end{minipage}
 
-\vspace{10pt}
+\vspace{6pt}
 \begin{columns}[T,onlytextwidth]
 \column{0.48\textwidth}
 \begin{block}{Chunks per source}
@@ -449,29 +456,10 @@ generated sections come out incomplete.
   \end{itemize}
 \end{block}
 \end{columns}
-\end{frame}
+\end{frame}}
 
 
 
-
-% ================================================================
-%  SLIDE 10 – DEMO VIDEO
-% ================================================================
-\begin{frame}[plain]
-\centering
-\vfill
-{\Huge\bfseries\color{fastblue} Live Demo}\\[12pt]
-{\large System walkthrough -- 3 minutes}\\[16pt]
-% Embed or link the video
-% \includemedia[width=0.85\textwidth, height=0.55\textheight,
-%   activate=onclick, addresource=demo.mp4]{}{demo.mp4}
-\fbox{\parbox{0.80\textwidth}{\centering\vspace{3cm}
-  \textit{[Play demo.mp4 here]\\
-  (SharePoint sync $\to$ chunking $\to$ template upload $\to$
-   generation $\to$ review queue $\to$ export)}
-\vspace{3cm}}}
-\vfill
-\end{frame}
 
 % ================================================================
 %  SLIDE 11 – RESULTS: RETRIEVAL
